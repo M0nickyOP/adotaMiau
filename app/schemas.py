@@ -6,6 +6,7 @@ class CatCreate(BaseModel):
     neutered: bool
 
 class CatResponse(BaseModel):
+    id: int
     name: str
     age_months: int
     neutered: bool
