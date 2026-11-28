@@ -28,5 +28,3 @@ class AdopterResponse(BaseModel):
     email: str
     model_config = ConfigDict(from_attributes = True)
 
-class AdoptionRequest(BaseModel):
-    adopter_id: int
