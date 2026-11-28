@@ -14,7 +14,7 @@ class CatResponse(BaseModel):
     model_config = ConfigDict(from_attributes = True)
 
 class UpdateCat(BaseModel):
-    namee: str
+    name: str
     age_months: int
     neutered: bool
 

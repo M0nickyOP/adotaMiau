@@ -1,6 +1,5 @@
 from fastapi import FastAPI, Depends, status, HTTPException
 from typing import Annotated
-from sqlalchemy.exc import IntegrityError
 from . import models, schemas
 from sqlalchemy.orm import Session
 from .database import get_db
@@ -23,6 +22,23 @@ def buscar_adotante_ou_404(session: SessionDep, adopter_id = id) -> models.Adopt
                             detail = "adotante nao cadastrado")
     return adopter
 
+@app.post("/cats/{cat_id}/adopter/{adopter_id})")
+def adotar_gato(cat_id:int, id:int,session:SessionDep):
+    gato = buscar_gato_ou_404(session,cat_id )
+    adotante = buscar_adotante_ou_404(session, id)
+    if gato.status != "available":
+        raise HTTPException(status_code = status.HTTP_409_CONFLICT,
+                            detail = "gato ja adotado")
+    
+    gato.adopter_id = adotante.id
+    gato.status = "adopted"
+    session.commit()
+    session.refresh(gato)
+    return gato
+
+
+    
+
 @app.post("/cats", status_code = status.HTTP_201_CREATED, response_model = schemas.CatResponse)
 def cadastrar_gato(dados: schemas.CatCreate, session:SessionDep):
     new_cat = models.Cat(**dados.model_dump())
@@ -44,6 +60,16 @@ def deletar_gato(session:SessionDep, cat_id = id):
     cat = buscar_gato_ou_404(session,cat_id)
     session.delete(cat)
     session.commit()
+
+@app.put("/cats/{id}", response_model=schemas.CatResponse)
+def atualiza_gato(id:int,cat:schemas.UpdateCat,session:SessionDep):
+    cat_db = buscar_gato_ou_404(session,id)
+    cat_db.name = cat.name
+    cat_db.age_months = cat.age_months
+    cat_db.neutered = cat.neutered
+    session.commit()
+    session.refresh(cat_db)
+    return cat_db
 
 @app.post("/adopters", status_code= status.HTTP_201_CREATED, response_model = schemas.AdopterResponse)
 def cadastrar_adotante (dados: schemas.AdopterCreate, session:SessionDep):
@@ -68,10 +94,11 @@ def deletar_adotante (session:SessionDep, adopter_id = id):
     session.commit()
 
 
-@app.post("/cats/{id}/adopt",response_model = schemas.CatResponse)
-def adotar_gato (session:SessionDep, adopter_id = schemas.AdoptionRequest):
-    adopter = buscar_adotante_ou_404(session, adopter_id)
-    
+
+
+
+
+
 
     
 
