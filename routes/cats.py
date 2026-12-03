@@ -9,7 +9,7 @@ router = APIRouter()
 SessionDep = Annotated[Session, Depends(get_db)]
 
 
-def buscar_gato_ou_404(session: SessionDep, cat_id = id) -> models.Cat:
+def buscar_gato_ou_404(session: SessionDep, cat_id: int) -> models.Cat:
     cat = session.get(models.Cat, cat_id)
     if cat is None:
         raise HTTPException(status_code = status.HTTP_404_NOT_FOUND, 
@@ -31,11 +31,11 @@ def listar_gatos(session: SessionDep):
     return session.query(models.Cat).all()
 
 @router.get("/cats/{id}",response_model = schemas.CatResponse)
-def buscar_gato_pelo_id(session: SessionDep, cat_id = id):
+def buscar_gato_pelo_id(session: SessionDep, cat_id: int):
     return buscar_gato_ou_404(session, cat_id)
 
 @router.delete("/cats/{id}", status_code = status.HTTP_204_NO_CONTENT)
-def deletar_gato(session:SessionDep, cat_id = id):
+def deletar_gato(session:SessionDep, cat_id: int):
     cat = buscar_gato_ou_404(session,cat_id)
     session.delete(cat)
     session.commit()

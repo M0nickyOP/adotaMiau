@@ -37,9 +37,8 @@ fastapi dev
 | PUT | /cats/{id} | id | 200 - OK| 404 - Gato não encontrado |
 
 
-
 ## Tecnologias
-* Python 3.12    
+* Python 
 * FastAPI   
 * SQLalchemy  
 * PostgreSQL 
