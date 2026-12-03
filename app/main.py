@@ -16,7 +16,7 @@ app.include_router(adopters.router)
 SessionDep = Annotated[Session, Depends(get_db)]
 
 
-@app.post("/cats/{cat_id}/adopter/{adopter_id})")
+@app.post("/cats/{cat_id}/adopter/{id}")
 def adotar_gato(cat_id:int, id:int,session:SessionDep):
     gato = buscar_gato_ou_404(session,cat_id )
     adotante = buscar_adotante_ou_404(session, id)
