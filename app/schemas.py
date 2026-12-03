@@ -1,8 +1,8 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 class CatCreate(BaseModel):
-    name: str
-    age_months: int
+    name: str = Field(min_length=1) 
+    age_months: int = Field(ge=0)
     neutered: bool
 
 class CatResponse(BaseModel):
@@ -19,8 +19,8 @@ class UpdateCat(BaseModel):
     neutered: bool
 
 class AdopterCreate(BaseModel):
-    name: str
-    email: str
+    name: str = Field(min_length=1) 
+    email: str = Field(min_length=1) 
 
 class AdopterResponse(BaseModel):
     id: int

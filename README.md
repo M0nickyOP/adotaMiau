@@ -37,6 +37,27 @@ fastapi dev
 | PUT | /cats/{id} | id | 200 - OK| 404 - Gato não encontrado |
 
 
+## Estrutura do projeto
+```text
+adotamiau/
+├── app/
+│ ├── __init__.py
+│ ├── main.py
+│ ├── database.py
+│ ├── models.py
+│ ├── schemas.py
+├── routes/
+| ├──__init__.py
+│ ├── cats.py
+│ └── adopters.py
+├── .env
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── adotamiau.postman_collection.json
+└── README.md
+```   
+
 ## Tecnologias
 * Python 
 * FastAPI   
