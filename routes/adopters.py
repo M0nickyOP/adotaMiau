@@ -1,5 +1,6 @@
 from fastapi import APIRouter,Depends,HTTPException,status
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from typing import Annotated
 from app import models, schemas
 from app.database import get_db
@@ -23,9 +24,16 @@ def buscar_adotante_ou_404(session: SessionDep, adopter_id = id) -> models.Adopt
 def cadastrar_adotante (dados: schemas.AdopterCreate, session:SessionDep):
     new_adopter = models.Adopters(**dados.model_dump())
     session.add(new_adopter)
-    session.commit()
+    try: 
+     session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise HTTPException(status_code = status.HTTP_409_CONFLICT,
+                            detail  = "Email ja cadastrado")
     session.refresh(new_adopter)
     return new_adopter
+        
+    
 
 @router.get("/adopters", response_model = list[schemas.AdopterResponse])
 def listar_adotantes(session:SessionDep):

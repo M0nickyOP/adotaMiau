@@ -7,7 +7,7 @@ class Adopters(Base):
     __tablename__ = "adopters"
     id = Column(Integer, primary_key = True)
     name = Column(String, nullable = False)
-    email = Column(String, nullable = False)
+    email = Column(String,unique = True, nullable = False )
 
     
 class Cat(Base):
